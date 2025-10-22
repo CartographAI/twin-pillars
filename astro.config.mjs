@@ -2,14 +2,16 @@ import { defineConfig } from "astro/config";
 import partytown from "@astrojs/partytown";
 import tailwind from "@astrojs/tailwind";
 import icon from "astro-icon";
-import vercel from '@astrojs/vercel/serverless';
+import node from '@astrojs/node';
 
 import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
   output: 'server',
-  adapter: vercel(),
+  adapter: node({
+    mode: 'standalone'
+  }),
   site: 'https://twinpillars.asia',
   integrations: [
     tailwind(),
